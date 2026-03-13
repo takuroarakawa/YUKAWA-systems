@@ -1,0 +1,4 @@
+/target
+captures/*.jpg
+captures/*.png
+.env
