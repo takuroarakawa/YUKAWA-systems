@@ -76,4 +76,10 @@ export AADC_VOICE_TO=+819000000000
 cargo run
 ```
 
-OpenCV の system library が必要です。Cloud / CI では OpenCV 開発パッケージが入っている前提でビルドされます。
+OpenCV 未導入環境ではデフォルトビルドが通るようにしてあり、実際の視覚処理は feature で有効化します。
+
+```bash
+cargo run --features vision-opencv
+```
+
+`vision-opencv` を使う場合は OpenCV の system library と `opencv4.pc` が必要です。

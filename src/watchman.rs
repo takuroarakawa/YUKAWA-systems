@@ -1,5 +1,5 @@
 use crate::config::AppConfig;
-use crate::detection::{persist_alert_frame, FrameSource, VisionDetector};
+use crate::detection::{persist_alert_frame, Frame, FrameSource, VisionDetector};
 use crate::error::AppResult;
 use crate::notification::{EventPublisher, NotificationSink, VoiceAlertGateway};
 use crate::types::{AlertEvent, DetectionSample, LedColor};
@@ -97,7 +97,7 @@ where
 
     fn maybe_create_alert(
         &mut self,
-        frame: &opencv::prelude::Mat,
+        frame: &Frame,
         sample: &DetectionSample,
     ) -> AppResult<Option<AlertEvent>> {
         let previous = self.last_observations.insert(

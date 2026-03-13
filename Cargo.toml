@@ -3,11 +3,15 @@ name = "aadc_watchman"
 version = "0.1.0"
 edition = "2021"
 
+[features]
+default = []
+vision-opencv = ["dep:opencv"]
+
 [dependencies]
 async-trait = "0.1.89"
 chrono = { version = "0.4.44", features = ["serde"] }
-opencv = { version = "0.98.1", default-features = false, features = ["clang-runtime", "imgcodecs", "imgproc", "videoio"] }
-reqwest = { version = "0.13.2", default-features = false, features = ["json", "rustls-tls"] }
+opencv = { version = "0.98.1", optional = true, default-features = false, features = ["clang-runtime", "imgcodecs", "imgproc", "videoio"] }
+reqwest = { version = "0.13.2", default-features = false, features = ["json", "rustls"] }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.149"
 tokio = { version = "1.50.0", features = ["fs", "macros", "rt-multi-thread", "time"] }

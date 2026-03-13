@@ -5,6 +5,7 @@ pub type AppResult<T> = Result<T, AppError>;
 
 #[derive(Debug)]
 pub enum AppError {
+    #[cfg(feature = "vision-opencv")]
     OpenCv(opencv::Error),
     Io(std::io::Error),
     Http(reqwest::Error),
@@ -15,6 +16,7 @@ pub enum AppError {
 impl Display for AppError {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         match self {
+            #[cfg(feature = "vision-opencv")]
             Self::OpenCv(error) => write!(f, "OpenCV error: {error}"),
             Self::Io(error) => write!(f, "I/O error: {error}"),
             Self::Http(error) => write!(f, "HTTP error: {error}"),
@@ -26,6 +28,7 @@ impl Display for AppError {
 
 impl StdError for AppError {}
 
+#[cfg(feature = "vision-opencv")]
 impl From<opencv::Error> for AppError {
     fn from(value: opencv::Error) -> Self {
         Self::OpenCv(value)
