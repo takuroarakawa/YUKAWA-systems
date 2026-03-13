@@ -4,6 +4,7 @@ mod error;
 mod model;
 mod monitor;
 mod notifier;
+mod sink;
 
 use std::sync::Arc;
 
@@ -15,6 +16,7 @@ use notifier::{
     http_clients::{HttpNotificationClient, TwilioVoiceStubClient},
     AlertNotifier, NoopNotifier, NoopVoiceAlerter, VoiceAlerter,
 };
+use sink::{http_sink::HttpEventSink, EventSink, StructuredStdoutSink};
 
 #[tokio::main]
 async fn main() -> Result<()> {
@@ -40,6 +42,14 @@ async fn main() -> Result<()> {
         None => Arc::new(NoopVoiceAlerter),
     };
 
-    let mut watchman = Watchman::new(config, detector, notifier, voice_alerter);
+    let mut sinks: Vec<Arc<dyn EventSink>> = vec![Arc::new(StructuredStdoutSink)];
+    if let Some(endpoint) = &config.event_sink_endpoint {
+        sinks.push(Arc::new(HttpEventSink::new(
+            endpoint.clone(),
+            config.event_sink_api_key.clone(),
+        )));
+    }
+
+    let mut watchman = Watchman::new(config, detector, notifier, voice_alerter, sinks);
     watchman.run().await
 }

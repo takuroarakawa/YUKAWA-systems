@@ -61,3 +61,10 @@ pub struct DetectionLog {
     pub roi: Roi,
     pub state: RackState,
 }
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(tag = "event_type", content = "payload", rename_all = "snake_case")]
+pub enum StreamEvent {
+    Detection(DetectionLog),
+    Alert(AlertEvent),
+}

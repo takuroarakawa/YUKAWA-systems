@@ -95,6 +95,7 @@ pub struct WatchmanConfig {
     pub off_value_threshold: f64,
     pub alert_score_threshold: f64,
     pub capture_dir: String,
+    pub alert_cooldown_ms: u64,
     pub notification_endpoint: Option<String>,
     pub notification_api_key: Option<String>,
     pub notification_contact: String,
@@ -102,6 +103,8 @@ pub struct WatchmanConfig {
     pub voice_auth_token: Option<String>,
     pub voice_to: String,
     pub voice_from: String,
+    pub event_sink_endpoint: Option<String>,
+    pub event_sink_api_key: Option<String>,
 }
 
 impl WatchmanConfig {
@@ -115,6 +118,7 @@ impl WatchmanConfig {
         let off_value_threshold = parse_f64("AADC_OFF_VALUE_THRESHOLD", 40.0)?;
         let alert_score_threshold = parse_f64("AADC_ALERT_SCORE_THRESHOLD", 0.35)?;
         let capture_dir = env::var("AADC_CAPTURE_DIR").unwrap_or_else(|_| "captures".to_owned());
+        let alert_cooldown_ms = parse_u64("AADC_ALERT_COOLDOWN_MS", 30_000)?;
 
         let notification_endpoint = env::var("AADC_NOTIFY_ENDPOINT").ok();
         let notification_api_key = env::var("AADC_NOTIFY_API_KEY").ok();
@@ -125,6 +129,8 @@ impl WatchmanConfig {
         let voice_auth_token = env::var("AADC_VOICE_AUTH_TOKEN").ok();
         let voice_to = env::var("AADC_VOICE_TO").unwrap_or_else(|_| "+810000000000".to_owned());
         let voice_from = env::var("AADC_VOICE_FROM").unwrap_or_else(|_| "+819999999999".to_owned());
+        let event_sink_endpoint = env::var("AADC_EVENT_ENDPOINT").ok();
+        let event_sink_api_key = env::var("AADC_EVENT_API_KEY").ok();
 
         Ok(Self {
             rack_id,
@@ -135,6 +141,7 @@ impl WatchmanConfig {
             off_value_threshold,
             alert_score_threshold,
             capture_dir,
+            alert_cooldown_ms,
             notification_endpoint,
             notification_api_key,
             notification_contact,
@@ -142,6 +149,8 @@ impl WatchmanConfig {
             voice_auth_token,
             voice_to,
             voice_from,
+            event_sink_endpoint,
+            event_sink_api_key,
         })
     }
 
