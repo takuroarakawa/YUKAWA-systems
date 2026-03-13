@@ -1,0 +1,61 @@
+[package]
+name = "aadc-watchman"
+version = "0.1.0"
+edition = "2021"
+authors = ["YUKAWA LLC"]
+description = "AADC - The Watchman: Autonomous server rack monitoring with AI-driven LED detection and alerting"
+license = "MIT"
+
+# -- Feature Flags --
+# `vision` を有効にすることでOpenCVによるリアルタイム映像解析が稼働する。
+# デフォルトはシミュレーターモードで動作し、ビルド環境に依存しない。
+[features]
+default = []
+vision = ["opencv"]
+
+[dependencies]
+# 非同期ランタイム - 監視ループ・通知の並列実行
+tokio = { version = "1", features = ["full"] }
+
+# 外部API通信 (Twilio / SendGrid)
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+
+# シリアライズ/デシリアライズ - 構造化ログ出力とAPIペイロード
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# 時刻管理
+chrono = { version = "0.4", features = ["serde"] }
+
+# 構造化ログ
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# 環境変数管理 (.envサポート)
+dotenvy = "0.15"
+
+# エラーハンドリング
+anyhow = "1"
+thiserror = "1"
+
+# 非同期チャネル (検知→通知の疎結合パイプライン)
+tokio-stream = "0.1"
+
+# UUID (ラックID・イベントID生成)
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# async fn in traits の dyn 対応
+async-trait = "0.1"
+
+# 乱数生成 (シミュレーター用)
+rand = "0.9"
+
+# OpenCV バインディング (featureフラグで有効化)
+opencv = { version = "0.92", optional = true }
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[[bin]]
+name = "watchman"
+path = "src/main.rs"
